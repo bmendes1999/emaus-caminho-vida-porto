@@ -9,7 +9,6 @@ const links = [
   { to: "/mundo", label: "Emaús no Mundo" },
   { to: "/noticias", label: "Notícias" },
   { to: "/contactos", label: "Contactos" },
-  { to: "/manifesto", label: "Manifesto" },
 ];
 
 function Navbar() {

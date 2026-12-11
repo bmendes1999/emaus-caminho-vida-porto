@@ -27,10 +27,16 @@ const EmausMundo = () => {
             O Movimento Emaús é um conjunto de associações e grupos solidários
             que nasceram primeiro em França e depois foram aparecendo noutros
             países europeus, multiplicando-se por países de todo o mundo, e que
-            partilham os fundamentos do Manifesto Internacional de Emaús.{" "}
+            partilham os fundamentos do{" "}
             <strong>
-              Consultar o separador "Manifesto" para mais informações.
-            </strong>
+              <a 
+                href="/Manifesto de Emaús internacional.pdf"
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Manifesto Internacional de Emaús
+              </a>
+            </strong>.
           </p>
 
           <p>
@@ -97,22 +103,16 @@ const EmausMundo = () => {
 
       {/* Mapa */}
       <section className="mundo-mapa">
-        <a
-          href="https://www.emmaus-international.org/en/member-groups/emmaus-around-the-world/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ver a distribuição da Emaús no Mundo"
-          className="mapa-link"
-        >
+        <div className="mapa-link"> 
           <img
             src="/imagens/mapa2.jpg"
             alt="Mapa da distribuição de Emaús no mundo"
             className="mapa-imagem"
           />
-        </a>
+        </div>
 
         <p className="mapa-legenda">
-          Clique no mapa para consultar a distribuição da Emaús no Mundo.
+          Distribuição da Emaús no Mundo.
         </p>
       </section>
 

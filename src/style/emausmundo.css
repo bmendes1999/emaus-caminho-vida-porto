@@ -49,19 +49,6 @@
   z-index: 0;
 }
 
-.emausmundo-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    135deg,
-    rgba(13, 27, 89, 0.78),
-    rgba(118, 75, 162, 0.72)
-  );
-
-  z-index: 1;
-}
 
 .emausmundo-hero-content {
   position: relative;
@@ -254,4 +241,17 @@
   .emausmundo-hero p {
     font-size: 0.95rem;
   }
+}
+.emausmundo-hero h1,
+.emausmundo-hero p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.content-text a {
+  color: #e67e22;
+  text-decoration: underline;
+}
+
+.content-text a:hover {
+  color: #d35400;
 }

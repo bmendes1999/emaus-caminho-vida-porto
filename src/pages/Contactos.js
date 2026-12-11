@@ -1,133 +1,91 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { supabase } from "../supabase";
 import "../style/contactos.css";
 
 const Contactos = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: ""
-  });
+  const [formData, setFormData] = useState({ nome: "", email: "", mensagem: "" });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
-    emailjs.send(
-      "service_lcszo8q",
-      "template_hgpfbry",
-      formData,
-      "j2WAFmWNjpM9elySW"
-    )
-    .then(() => {
-      alert("Mensagem enviada com sucesso!");
-      setFormData({
-        name: "",
-        email: "",
-        message: ""
-      });
-    })
-    .catch(() => {
+    const { error } = await supabase.from("mensagens_contacto").insert([
+      { nome: formData.nome, email: formData.email, mensagem: formData.mensagem }
+    ]);
+
+    setLoading(false);
+
+    if (error) {
       alert("Erro ao enviar. Tenta novamente.");
-    });
+      console.error(error);
+    } else {
+      alert("Mensagem enviada com sucesso! Entraremos em contacto.");
+      setFormData({ nome: "", email: "", mensagem: "" });
+    }
   };
 
   return (
     <div className="contactos-container">
-      <section className="contactos-hero">
-        <h1> Contactos</h1>
+      <section className="contactos-header">
+        <h1>Contactos</h1>
         <p>Estamos disponíveis para ajudar. Fala connosco!</p>
       </section>
 
-      <section className="contactos-info-section">
-        <div className="contactos-grid">
-          <div className="contacto-card">
-  <h3>Morada</h3>
-
-  <div className="morada-bloco">
-    <p>Rua do Bonjardim, 1290</p>
-    <p>4000-307 Porto</p>
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=Rua+do+Bonjardim+1290+4000-307+Porto"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Ver no mapa ↗
-    </a>
-  </div>
-
-  <div className="morada-bloco">
-    <p>Rua de Serpa Pinto, 556</p>
-    <p>4250-050 Porto</p>
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=Rua+de+Serpa+Pinto+556+4250-050+Porto"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Ver no mapa ↗
-    </a>
-  </div>
-</div>
-
-<div className="contacto-card">
-  <h3>Telefone</h3>
-  <p>+351 919 829 496</p>
-</div>
-
-<div className="contacto-card">
-  <h3>Email</h3>
-  <p>
-    <a
-      href="mailto:emauscaminhoevidaporto@gmail.com"
-      className="email-link"
-    >
-      emauscaminhoevidaporto@gmail.com
-    </a>
-  </p>
-</div>
-
-          <div className="contacto-card">
-           
-            <h3>Horário</h3>
-            <p><strong>Terça a Sexta-feira:</strong> 09h - 12h30</p>
-            <p><strong>Sábado:</strong> 09h - 12h30| 15h - 18h</p>
-            <p><strong>Domingo e Segunda:</strong> Encerrado</p>
+      <section className="contactos-info">
+        
+        {/* MORADAS */}
+        <div className="info-grupo">
+          <h2>Moradas</h2>
+          <div className="morada-bloco">
+            <h3>Casa</h3>
+            <p>Rua do Bonjardim, 1290</p>
+            <p>4000-307 Porto</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+do+Bonjardim+1290+4000-307+Porto" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a>
+          </div>
+          <div className="morada-bloco">
+            <h3>Espaço Solidário</h3>
+            <p>Rua de Serpa Pinto, 556</p>
+            <p>4250-050 Porto</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+de+Serpa+Pinto+556+4250-050+Porto" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a>
           </div>
         </div>
-      </section>
 
-      <section className="formulario-section">
-        <div className="formulario-content">
-          <div className="formulario-header">
-            <h2>Fala Connosco</h2>
-            <p>Preenche o formulário abaixo e entraremos em contacto</p>
-          </div>
+        {/* CONTACTOS DIRETOS */}
+        <div className="info-grupo">
+          <h2>Contactos</h2>
+          <p><strong>Telemóvel:</strong> <a href="tel:+351919829496">919 829 496</a></p>
+          <p><strong>Telefone:</strong> <a href="tel:+351222024018">22 202 4018</a></p>
+          <p><strong>E-mail:</strong> <a href="mailto:emauscaminhoevidaporto@gmail.com">emauscaminhoevidaporto@gmail.com</a></p>
+        </div>
 
+        {/* HORÁRIOS */}
+        <div className="info-grupo">
+          <h2>Horários de funcionamento do armazém</h2>
+          <p><strong>Terça a Sexta-feira:</strong> 09h - 12h30</p>
+          <p><strong>Sábado:</strong> 09h - 12h30 | 15h - 18h</p>
+          <p><strong>Domingo, Segunda e feriados:</strong> Encerrado</p>
+        </div>
+
+        {/* FORMULÁRIO */}
+        <div className="info-grupo formulario-limpo">
+          <h2>Envia-nos uma mensagem</h2>
           <form onSubmit={handleSubmit} className="contactos-form">
-            <div className="form-group">
-              <label>Nome completo</label>
-              <input type="text" name="name" placeholder="Como te chamas?" value={formData.name} onChange={handleChange} required />
-            </div>
-
-            <div className="form-group">
-              <label>Email</label>
+            <div className="form-linha">
+              <input type="text" name="nome" placeholder="O teu nome" value={formData.nome} onChange={handleChange} required />
               <input type="email" name="email" placeholder="O teu email" value={formData.email} onChange={handleChange} required />
             </div>
-
-            <div className="form-group">
-              <label>Mensagem</label>
-              <textarea name="message" placeholder="Escreve aqui..." value={formData.message} onChange={handleChange} required rows="5" />
-            </div>
-
-            <button type="submit" className="submit-btn">Enviar mensagem →</button>
+            <textarea name="mensagem" placeholder="Escreve aqui a tua mensagem..." value={formData.mensagem} onChange={handleChange} required rows="5" />
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "A enviar..." : "Enviar mensagem →"}
+            </button>
           </form>
         </div>
+
       </section>
     </div>
   );

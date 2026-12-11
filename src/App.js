@@ -12,7 +12,6 @@ import Noticias from "./pages/Noticias";
 import Voluntariado from "./pages/Voluntariado";
 import Contactos from "./pages/Contactos";
 import EmausMundo from "./pages/EmausMundo";
-import Manifesto from "./pages/Manifesto";
 import Admin from "./pages/admin";
 
 
@@ -30,7 +29,6 @@ function App() {
         <Route path="/mundo" element={<EmausMundo />} />
         <Route path="/noticias" element={<Noticias />} />
         <Route path="/contactos" element={<Contactos />} />
-        <Route path="/manifesto" element={<Manifesto />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
 
