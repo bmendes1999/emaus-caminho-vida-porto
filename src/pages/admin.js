@@ -34,10 +34,10 @@ const Admin = () => {
     return () => subscription.unsubscribe();
   }, []);
 
-  useEffect(() => {
+    useEffect(() => {
     if (session) carregarDados();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, activeTab]);
-
   const carregarDados = async () => {
     setLoadingListas(true);
     if (activeTab === "noticias") {
