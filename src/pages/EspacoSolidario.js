@@ -46,7 +46,7 @@ const EspacoSolidario = () => {
         </div>
 
         <div className="espaco-image">
-          <img src="imagens/loja.webp" alt="Loja Solidária Emaús" />
+          <img src="imagens/loja.jpg" alt="Loja Solidária Emaús" />
         </div>
       </section>
 
@@ -60,7 +60,7 @@ const EspacoSolidario = () => {
         <div className="produtos-grid">
           <div className="produto-card">
             <div className="produto-imagem">
-              <img src="imagens/roupas.webp" alt="Roupas" />
+              <img src="imagens/roupa.jpg" alt="Roupas" />
             </div>
             <h3>Roupas</h3>
             <p>Roupas em bom estado, prontas a encontrar um novo lar. Para toda a família.</p>
@@ -129,7 +129,7 @@ const EspacoSolidario = () => {
               
               <h3>Morada</h3>
               <a 
-                href="https://www.google.com/maps/dir/41.1336704,-8.5590016/41.1655,-8.62035/@41.1502763,-8.667829,22221m/data=!3m2!1e3!4b1!4m4!4m3!1m1!4e1!1m0?entry=ttu&g_ep=EgoyMDI2MDMyMy4xIKXMDSoASAFQAw%3D%3D"
+               href="https://www.google.com/maps/search/?api=1&query=Espaço+Solidário+Emaús+Porto"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="morada-link"
@@ -144,7 +144,7 @@ const EspacoSolidario = () => {
               <div className="horario">
                 <p><strong>Terça a Sexta-feira:</strong> 09h - 12h30</p>
                 <p><strong>Sábado:</strong> 09h - 12h30| 15h - 18h</p>
-                <p><strong>Domingo e Segunda:</strong> Encerrado</p>
+                <p><strong>Domingo,Segunda e Feriados:</strong> Encerrado</p>
               </div>
             </div>
           </div>

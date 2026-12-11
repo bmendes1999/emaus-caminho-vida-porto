@@ -812,3 +812,43 @@
     height: 220px;
   }
 }
+
+/* ============================================ */
+/* CITAÇÃO ABBÉ PIERRE (HOMEPAGE) */
+/* ============================================ */
+
+.abbe-quote {
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding: 2rem 2.5rem;
+  background-color: #fdfdfd;
+  border-left: 6px solid #e67e22; /* Laranja Emaús */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #333;
+  text-align: left;
+}
+
+.abbe-quote p {
+  margin: 0;
+}
+
+.abbe-quote cite {
+  display: block;
+  margin-top: 1.2rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #e67e22;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .abbe-quote {
+    padding: 1.5rem;
+    font-size: 1rem;
+    margin: 2rem 1rem 0;
+  }
+}

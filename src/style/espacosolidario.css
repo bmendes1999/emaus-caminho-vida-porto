@@ -47,21 +47,7 @@
   z-index: 0;
 }
 
-.espaco-hero::after {
-  content: "";
 
-  position: absolute;
-
-  inset: 0;
-
-  background: linear-gradient(
-    135deg,
-    rgba(13, 27, 89, 0.78),
-    rgba(118, 75, 162, 0.72)
-  );
-
-  z-index: 1;
-}
 
 .espaco-hero-content {
   position: relative;
@@ -634,4 +620,9 @@
   .section-header h2 {
     font-size: 1.7rem;
   }
+}
+
+.espaco-hero-content h1,
+.espaco-hero-content p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }

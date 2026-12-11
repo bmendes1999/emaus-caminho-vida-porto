@@ -1,5 +1,5 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { supabase } from "../supabase"; // <-- Importação do Supabase adicionada
 import "../style/voluntariado.css";
 
 const Voluntariado = () => {
@@ -9,6 +9,7 @@ const Voluntariado = () => {
     contacto: "",
     disponibilidade: ""
   });
+  const [loading, setLoading] = useState(false); // Estado para evitar cliques duplos
 
   const handleChange = (e) => {
     setFormData({
@@ -17,54 +18,51 @@ const Voluntariado = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
-    emailjs.send(
-      "service_lcszo8q",
-      "template_hgpfbry",
-      {
-        nome: formData.nome,
-        email: formData.email,
-        contacto: formData.contacto,
-        disponibilidade: formData.disponibilidade
-      },
-      "j2WAFmWNjpM9elySW"
-    )
-    .then((res) => {
-      console.log("OK", res);
+    // Envia os dados para a tabela "voluntarios" no Supabase
+    const { error } = await supabase
+      .from("voluntarios")
+      .insert([
+        {
+          nome: formData.nome,
+          email: formData.email,
+          contacto: formData.contacto,
+          disponibilidade: formData.disponibilidade,
+        }
+      ]);
+
+    setLoading(false);
+
+    if (error) {
+      console.error("Erro ao enviar:", error);
+      alert("Ocorreu um erro ao enviar a inscrição. Por favor, tenta novamente.");
+    } else {
       alert("Inscrição enviada com sucesso! Entraremos em contacto em breve.");
-
       setFormData({
         nome: "",
         email: "",
         contacto: "",
         disponibilidade: ""
       });
-    })
-    .catch((err) => {
-      console.log("ERRO COMPLETO:", err);
-      alert("Erro ao enviar. Por favor, tenta novamente.");
-    });
+    }
   };
 
   return (
     <div className="voluntariado-container">
       {/* Hero Section */}
-    <section className="sobre-hero">
+      <section className="voluntariado-hero">
         <img
-          src="/imagens/voluntarios.jpg"
+          src="/imagens/voluntários.jpg"
           alt="voluntarios"
-          
-          className="sobre-hero-image"
+          className="voluntariado-hero-image"
         />
 
-        <div className="sobre-hero-content">
+        <div className="voluntariado-hero-content">
           <h1>Voluntariado</h1>
-
-          <p>
-            Junta-te a nós e faz parte da mudança na comunidade
-          </p>
+          <p>Junta-te a nós e faz parte da mudança na comunidade</p>
         </div>
       </section>
 
@@ -155,13 +153,11 @@ const Voluntariado = () => {
               />
             </div>
 
-            <button type="submit" className="submit-btn">
-              Enviar inscrição
-              <span className="btn-icon">→</span>
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "A enviar..." : "Enviar inscrição"}
+              {!loading && <span className="btn-icon">→</span>}
             </button>
           </form>
-
-          
         </div>
       </section>
     </div>

@@ -10,132 +10,96 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 function Home() {
-
   const [noticias, setNoticias] = useState([]);
   const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  fetch(`${process.env.REACT_APP_API_URL}/api/noticias`)
-    .then((response) => response.json())
-    .then((data) => {
-      setNoticias(data);
-      setLoading(false);
-    })
-    .catch((error) => {
-      console.error(error);
-      setLoading(false);
-    });
-}, []);
-
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_API_URL}/api/noticias/destaque`)
+      .then((response) => response.json())
+      .then((data) => {
+        setNoticias(Array.isArray(data) ? data : []);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <>
       {/* Hero Section */}
       <section className="hero">
-
-        {/* Quadrado roxo no topo */}
-      <div className="hero-content">
-  <h1>Bem-vindo ao Emaús Caminho e Vida Porto</h1>
-
-  <p>
-    “É a miséria que irá julgar os destinos da terra inteira.
-    É ela também que nos julgará quando comparecermos diante de Deus.”
-  </p>
-
-  <cite>— Abbé Pierre</cite>
-</div>
-
         {/* Carrossel */}
         <Swiper
           modules={[Autoplay, Navigation, Pagination]}
           navigation
           pagination={{ clickable: true }}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false
-          }}
+          autoplay={{ delay: 5000, disableOnInteraction: false }}
           loop={true}
           className="hero-slider"
         >
           <SwiperSlide>
-            <img
-              src="/imagens/imagem_home.jpg"
-              alt="Emaús Caminho e Vida"
-            />
+            <img src="/imagens/imagem_home.jpg" alt="Emaús Caminho e Vida" />
           </SwiperSlide>
-
           <SwiperSlide>
-            <img
-              src="/imagens/imagem 1.png"
-              alt="Emaús Caminho e Vida"
-            />
+            <img src="/imagens/imagem 1.png" alt="Emaús Caminho e Vida" />
           </SwiperSlide>
-
           <SwiperSlide>
-            <img
-              src="/imagens/imagem 2.png"
-              alt="Emaús Caminho e Vida"
-            />
+            <img src="/imagens/imagem 2.png" alt="Emaús Caminho e Vida" />
           </SwiperSlide>
         </Swiper>
 
-        {/* Botão por baixo das fotos */}
-        <Link to="/sobre" className="hero-button">
-          Saiba Mais
-        </Link>
-
+        {/* Citação Abbé Pierre (substitui o botão «Saiba Mais») */}
+        <blockquote className="abbe-quote">
+          <p>
+            «Quando tu sofreres, ama mais forte. Ama aqueles que sofrem mais que tu.
+            Que têm mais frio, mais fome e que estão mais sós consigo mesmos.
+            Ama-os muito, mostrando-lhes toda a plenitude de que são capazes.»
+          </p>
+          <cite>— Abbé Pierre</cite>
+        </blockquote>
       </section>
 
-      {/* Feature Cards */}
+      {/* Notícias em Destaque */}
       <section className="features">
-  <div className="news-header">
-    <h2>Notícias em Destaque</h2>
-    <p>
-      Acompanhe as principais notícias da Emmaüs International.
-    </p>
-  </div>
+        <div className="news-header">
+          <h2>Notícias em Destaque</h2>
+        </div>
 
-  {loading ? (
-    <p className="news-status">A carregar notícias...</p>
-  ) : (
-    <div className="news-grid">
-      {noticias.slice(0, 3).map((noticia, index) => (
-        <article className="news-card" key={index}>
+        {loading ? (
+          <p className="news-status">A carregar notícias...</p>
+        ) : noticias.length === 0 ? (
+          <p className="news-status">Sem notícias de momento.</p>
+        ) : (
+          <div className="news-grid">
+            {noticias.slice(0, 3).map((noticia) => (
+              <article className="news-card" key={noticia.id}>
+                <div className="news-image-container">
+                  <img
+                    src={noticia.imagem}
+                    alt={noticia.titulo}
+                    className="news-image"
+                  />
+                </div>
 
-          <div className="news-image-container">
-            <img
-              src={noticia.imagem}
-              alt={noticia.titulo}
-              className="news-image"
-            />
+                <div className="news-card-content">
+                  <span className="news-date">{noticia.data}</span>
+                  <h3>{noticia.titulo}</h3>
+                  <p>{noticia.resumo}</p>
+
+                  <Link
+                    to={`/noticias?id=${noticia.id}`}
+                    className="news-link"
+                  >
+                    Ler notícia <span>→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
-
-          <div className="news-card-content">
-
-            <span className="news-date">
-              {noticia.data}
-            </span>
-
-            <h3>{noticia.titulo}</h3>
-
-            <p>{noticia.resumo}</p>
-
-            
-            <Link
-  to={`/noticias?url=${encodeURIComponent(noticia.link)}`}
-  className="news-link"
->
-  Ler notícia <span>→</span>
-</Link>
-            
-
-          </div>
-
-        </article>
-      ))}
-    </div>
-  )}
-</section>
+        )}
+      </section>
     </>
   );
 }

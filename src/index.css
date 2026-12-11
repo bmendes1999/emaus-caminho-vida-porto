@@ -11,3 +11,40 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+/* ============================================ */
+/* ANIMAÇÕES GLOBAIS (Para todos os separadores) */
+/* ============================================ */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 
+  Esta regra aplica a animação a QUALQUER elemento h1 ou p 
+  que esteja dentro de uma classe que contenha a palavra "hero".
+*/
+[class*="hero"] h1 {
+  animation: fadeInDown 0.8s ease-out;
+}
+
+[class*="hero"] p {
+  animation: fadeInUp 0.8s ease-out;
+}
