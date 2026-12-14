@@ -10,31 +10,24 @@
   box-sizing: border-box;
 }
 
-
 /* ============================================ */
-/* HERO (igual ao Sobre) */
+/* HERO */
 /* ============================================ */
 
 .espaco-hero {
   position: relative;
-
   width: 100%;
   min-height: 380px;
-
   margin-bottom: 4rem;
   padding: 5rem 3rem;
-
   border-radius: 20px;
-
   overflow: hidden;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
-
   color: #ffffff;
+  box-sizing: border-box;
 }
 
 .espaco-hero-image {
@@ -47,77 +40,53 @@
   z-index: 0;
 }
 
-
+.espaco-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  z-index: 1;
+}
 
 .espaco-hero-content {
   position: relative;
-
   z-index: 2;
-
   max-width: 850px;
-
   margin: 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .espaco-hero h1,
 .espaco-hero-content h1 {
   margin: 0 0 1rem;
-
   color: #ffffff;
-
   font-size: 3rem;
   font-weight: 700;
-
   line-height: 1.2;
-
-  animation: fadeInDown 0.8s ease-out;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.8);
 }
 
 .espaco-hero p,
 .espaco-hero-content p {
   margin: 0;
-
   color: #ffffff;
-
   font-size: 1.2rem;
-
   line-height: 1.6;
-
   opacity: 0.95;
-
-  animation: fadeInUp 0.8s ease-out;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.8);
 }
 
-
 /* ============================================ */
-/* ANIMAÇÕES */
-/* ============================================ */
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* ============================================ */
-/* ETIQUETA E CITAÇÃO (opcionais, do Sobre) */
+/* ETIQUETA E CITAÇÃO */
 /* ============================================ */
 
 .section-tag {
@@ -157,7 +126,6 @@
   font-weight: bold;
 }
 
-
 /* ============================================ */
 /* SECÇÕES PRINCIPAIS */
 /* ============================================ */
@@ -177,7 +145,6 @@
 .espaco-section.reverse .espaco-text {
   direction: ltr;
 }
-
 
 /* ============================================ */
 /* TEXTO */
@@ -215,7 +182,6 @@
   text-align: justify;
 }
 
-
 /* ============================================ */
 /* IMAGENS DAS SECÇÕES */
 /* ============================================ */
@@ -241,7 +207,6 @@
 .espaco-image:hover img {
   transform: scale(1.03);
 }
-
 
 /* ============================================ */
 /* PRODUTOS */
@@ -319,7 +284,6 @@
   line-height: 1.6;
 }
 
-
 /* ============================================ */
 /* COMO PARTICIPAR */
 /* ============================================ */
@@ -389,7 +353,6 @@
   color: #666;
   line-height: 1.6;
 }
-
 
 /* ============================================ */
 /* LOCALIZAÇÃO */
@@ -461,13 +424,11 @@
   color: #27ae60;
 }
 
-
 /* ============================================ */
 /* TABLET */
 /* ============================================ */
 
 @media (max-width: 968px) {
-
   .espaco-container {
     padding: 3rem 1.5rem;
   }
@@ -533,13 +494,11 @@
   }
 }
 
-
 /* ============================================ */
 /* TELEMÓVEL */
 /* ============================================ */
 
 @media (max-width: 768px) {
-
   .espaco-container {
     padding: 2rem 1rem;
   }
@@ -573,13 +532,11 @@
   }
 }
 
-
 /* ============================================ */
 /* TELEMÓVEL PEQUENO */
 /* ============================================ */
 
 @media (max-width: 480px) {
-
   .espaco-hero {
     min-height: 250px;
     padding: 2.5rem 1rem;
@@ -620,9 +577,4 @@
   .section-header h2 {
     font-size: 1.7rem;
   }
-}
-
-.espaco-hero-content h1,
-.espaco-hero-content p {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }

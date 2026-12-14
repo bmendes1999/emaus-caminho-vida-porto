@@ -62,8 +62,15 @@ const Noticias = () => {
       {/* HERO */}
       {/* ======================================== */}
       <section className="noticias-hero">
-        <h1>Notícias</h1>
-        <p>As notícias da Emaús Caminho e Vida</p>
+        <img
+          src="/imagens/noticias.webp"
+          alt="Notícias Emaús Caminho e Vida"
+          className="noticias-hero-image"
+        />
+        <div className="noticias-hero-content">
+          <h1>Notícias</h1>
+          <p>As notícias da Emaús Caminho e Vida</p>
+        </div>
       </section>
 
       {/* ======================================== */}

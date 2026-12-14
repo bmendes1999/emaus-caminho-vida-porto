@@ -10,123 +10,78 @@
   box-sizing: border-box;
 }
 
-
 /* ============================================ */
 /* HERO */
 /* ============================================ */
 
 .sobre-hero {
   position: relative;
-
   width: 100%;
   min-height: 380px;
-
   margin-bottom: 4rem;
   padding: 5rem 3rem;
-
   border-radius: 20px;
-
   overflow: hidden;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
-
   color: #ffffff;
+  box-sizing: border-box;
 }
-
-
-
 
 .sobre-hero-image {
   position: absolute;
-
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   z-index: 0;
 }
 
-
-
-
-
-
-/* Conteúdo */
+.sobre-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  z-index: 1;
+}
 
 .sobre-hero-content {
   position: relative;
-
   z-index: 2;
-
   max-width: 850px;
-
   margin: 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .sobre-hero h1 {
   margin: 0 0 1rem;
-
   color: #ffffff;
-
   font-size: 3rem;
   font-weight: 700;
-
   line-height: 1.2;
-
-  animation: fadeInDown 0.8s ease-out;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.8);
 }
 
 .sobre-hero p {
   margin: 0;
-
   color: #ffffff;
-
   font-size: 1.2rem;
-
   line-height: 1.6;
-
   opacity: 0.95;
-
-  animation: fadeInUp 0.8s ease-out;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.8);
 }
-
-
-/* ============================================ */
-/* ANIMAÇÕES */
-/* ============================================ */
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 
 /* ============================================ */
 /* ETIQUETA DAS SECÇÕES */
@@ -134,24 +89,15 @@
 
 .section-tag {
   display: inline-block;
-
   margin-bottom: 1rem;
-
   padding: 0.3rem 1rem;
-
   background: #e67e22;
-
   color: #ffffff;
-
   border-radius: 50px;
-
   font-size: 0.8rem;
-
   text-transform: uppercase;
-
   letter-spacing: 1px;
 }
-
 
 /* ============================================ */
 /* CITAÇÃO */
@@ -159,42 +105,28 @@
 
 .quote {
   margin-top: 2rem;
-
   padding: 1.5rem;
-
   background: #f8f9fa;
-
   border-left: 4px solid #e67e22;
-
   border-radius: 10px;
-
   color: #555;
-
   font-style: italic;
 }
 
 .quote p {
   margin: 0 0 0.5rem;
-
   color: #555;
-
   font-size: 1rem;
-
   line-height: 1.6;
 }
 
 .quote cite {
   display: block;
-
   margin-top: 0.5rem;
-
   color: #e67e22;
-
   font-style: normal;
-
   font-weight: bold;
 }
-
 
 /* ============================================ */
 /* SECÇÕES DE CONTEÚDO */
@@ -202,18 +134,18 @@
 
 .sobre-section {
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
   gap: 4rem;
-
   align-items: center;
-
   margin-bottom: 6rem;
 }
 
-
-/* Secção invertida */
+.sobre-section.only-text {
+  grid-template-columns: 1fr;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .sobre-section.reverse {
   direction: rtl;
@@ -222,7 +154,6 @@
 .sobre-section.reverse .sobre-text {
   direction: ltr;
 }
-
 
 /* ============================================ */
 /* TEXTO */
@@ -235,43 +166,30 @@
 .sobre-text h1,
 .sobre-text h2 {
   position: relative;
-
   margin: 0 0 1.5rem;
-
   color: #e67e22;
-
   font-size: 2.5rem;
-
   line-height: 1.2;
 }
 
 .sobre-text h1::after,
 .sobre-text h2::after {
   content: "";
-
   position: absolute;
-
   left: 0;
   bottom: -10px;
-
   width: 60px;
   height: 3px;
-
   background: #e67e22;
 }
 
 .sobre-text p {
   margin: 0 0 1rem;
-
   color: #555;
-
   font-size: 1.1rem;
-
   line-height: 1.8;
-
   text-align: justify;
 }
-
 
 /* ============================================ */
 /* IMAGENS DAS SECÇÕES */
@@ -279,11 +197,8 @@
 
 .sobre-image {
   overflow: hidden;
-
   border-radius: 20px;
-
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-
   transition: transform 0.3s ease;
 }
 
@@ -296,6 +211,7 @@
 .sobre-image-wrapper .quote {
   margin-top: 0;
 }
+
 .sobre-image:hover {
   transform: translateY(-3px);
 }
@@ -303,9 +219,7 @@
 .sobre-image img {
   width: 100%;
   height: auto;
-
   display: block;
-
   transition: transform 0.4s ease;
 }
 
@@ -313,6 +227,10 @@
   transform: scale(1.03);
 }
 
+.carrinha-image {
+  max-width: 80%;
+  margin: 0 auto;
+}
 
 /* ============================================ */
 /* TABLET */
@@ -325,7 +243,6 @@
 
   .sobre-hero {
     min-height: 320px;
-
     padding: 4rem 2rem;
   }
 
@@ -339,9 +256,7 @@
 
   .sobre-section {
     grid-template-columns: 1fr;
-
     gap: 2rem;
-
     margin-bottom: 4rem;
   }
 
@@ -359,7 +274,6 @@
   }
 }
 
-
 /* ============================================ */
 /* TELEMÓVEL */
 /* ============================================ */
@@ -371,9 +285,7 @@
 
   .sobre-hero {
     min-height: 280px;
-
     padding: 3rem 1.5rem;
-
     border-radius: 16px;
   }
 
@@ -390,7 +302,6 @@
   }
 }
 
-
 /* ============================================ */
 /* TELEMÓVEL PEQUENO */
 /* ============================================ */
@@ -398,7 +309,6 @@
 @media (max-width: 480px) {
   .sobre-hero {
     min-height: 250px;
-
     padding: 2.5rem 1rem;
   }
 
@@ -417,18 +327,6 @@
 
   .sobre-text p {
     font-size: 0.95rem;
-
     text-align: left;
   }
-}
-
-.carrinha-image {
-  max-width: 80%;
-  margin: 0 auto;
-}
-
-/* Sombra para o texto do topo ser legível sem o filtro azul */
-.espaco-hero-content h1,
-.espaco-hero-content p {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
